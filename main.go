@@ -15,7 +15,6 @@ func main() {
 	defer file.Close()
 
 	buf := make([]byte, 8)
-	str := ""
 	for {
 		n, err := file.Read(buf)
 		if err != nil && err != io.EOF {
@@ -27,7 +26,6 @@ func main() {
 			return
 		}
 
-		str = append(str, buf)
 		fmt.Printf("read : %s\n", string(buf[:n]))
 	}
 }
